@@ -808,6 +808,11 @@ var PROJECTS = [
     built: "AI-assisted standard operating procedures, plus Python and SQL tools that support reporting and automation.",
     result: "Routine work that’s faster, more accurate, and easy for the team to repeat.",
     stack: "Python, SQL, AI tools. Built for an employer, so the code is private.", repo: "" },
+  { title: "Engagement Letter Generator", where: "Portfolio project", status: "Live", state: "live",
+    problem: "Tax prep pricing lived in a static PDF. Every new client meant adding up returns, schedules, K-1s and rush fees by hand, then typing a letter around the total.",
+    built: "A one-file app that turns that price sheet into a branded, ready-to-sign engagement letter. It prices each return and add-on, works out rush fees from the dates, carries last year’s unpaid balance, and writes the scope, fee table and payment terms as you type.",
+    result: "One form in, a finished PDF out, named after the client and tax year. Firms set their own logo, colors, prices and policies, and nothing ever leaves the browser.",
+    stack: "HTML, CSS, JavaScript. No server, strict content security policy.", repo: "https://github.com/rubyjoaquin/Investment-Ops-Dashboard", demo: "engagement-letter.html" },
   { title: "Structured note term-sheet checker", where: "Portfolio project", status: "Planned", state: "plan",
     problem: "Auditing note terms against a database by hand is slow and misses typos.",
     built: "A script that reads key terms from term-sheet PDFs with an AI model and flags anything that doesn’t match.",
@@ -860,6 +865,7 @@ PROJECTS.forEach(function(p, i){
   });
   d.appendChild(cs);
   var m = el("div","meta","Stack: " + p.stack + " ");
+  if(p.demo){ var t = el("a","","Try it"); t.href = p.demo; m.appendChild(t); m.appendChild(document.createTextNode(" ")); }
   if(p.repo){ var a = el("a","","View code"); a.href = p.repo; a.target = "_blank"; a.rel = "noopener"; m.appendChild(a); }
   d.appendChild(m); root.appendChild(d);
 });
