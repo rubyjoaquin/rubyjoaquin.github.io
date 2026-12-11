@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blog — Joaquin Ruby</title>
+<title>Blog | Joaquin Ruby</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#EEF2F1;--surface:#FFFFFF;--ink:#14211F;--muted:#4A5B58;--line:#CBD6D3;--accent:#0F6B63;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
@@ -12,7 +12,7 @@
 *,*::before,*::after{box-sizing:border-box;}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.65;}
 a{color:var(--accent);text-underline-offset:3px;}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px;}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:0;}
 .wrap{max-width:720px;margin:0 auto;padding:0 24px;}
 header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;}
 header a{color:var(--ink);text-decoration:none;font-weight:600;}
@@ -30,10 +30,12 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
 </style>
 <meta name="description" content="Notes from Joaquin Ruby on operations, automation and AI tools.">
 <link rel="canonical" href="https://joaquinruby.com/blog.html">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style>.theme-t{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;background:none;border:1.5px solid var(--line);border-radius:0;color:var(--ink);font:inherit;font-size:17px;line-height:1;cursor:pointer;}.theme-t:hover{border-color:var(--accent);color:var(--accent);}</style>
 </head>
 <body>
 <div class="wrap">
-  <header><a href="index.html">Joaquin Ruby</a><a href="index.html#work">Projects</a></header>
+  <header><a href="index.html">Joaquin Ruby</a><span style="display:flex;gap:16px;align-items:center"><a href="index.html#experience">Experience</a><button type="button" class="theme-t" id="themeBtn" aria-label="Switch to dark mode" title="Dark mode">☾</button></span></header>
   <main>
     <h1>Blog</h1>
     <p class="sub">Notes on automation, operations, and what I’m building.</p>
@@ -60,5 +62,14 @@ list.forEach(function(p, i){
   d.appendChild(b); root.appendChild(d);
 });
 </script>
+<script>(function(){
+var r=document.documentElement,b=document.getElementById("themeBtn");
+function cur(){return r.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}
+function frames(t){Array.prototype.forEach.call(document.querySelectorAll("iframe"),function(f){try{f.contentDocument.documentElement.setAttribute("data-theme",t);}catch(e){}});}
+function paint(){var t=cur();b.textContent=t==="dark"?"☀":"☾";b.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode");b.title=t==="dark"?"Light mode":"Dark mode";}
+b.addEventListener("click",function(){var t=cur()==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("theme",t);}catch(e){}paint();frames(t);});
+Array.prototype.forEach.call(document.querySelectorAll("iframe"),function(f){f.addEventListener("load",function(){if(r.getAttribute("data-theme"))frames(cur());});});
+if(r.getAttribute("data-theme"))frames(cur());
+paint();})();</script>
 </body>
 </html>

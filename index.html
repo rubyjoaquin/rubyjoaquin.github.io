@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Joaquin Ruby — Operations and AI automation</title>
+<title>Joaquin Ruby | Operations and AI automation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -21,14 +21,14 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;}
 *,*::before,*::after{box-sizing:border-box;}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6;}
 a{color:var(--accent);text-underline-offset:3px;}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px;}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:0;}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;}
 .name{font-weight:600;font-size:18px;}
 nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;}
 nav a.l{color:var(--ink);text-decoration:none;font-size:15px;}
 nav a.l:hover{color:var(--accent);}
-.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font:inherit;font-weight:500;padding:10px 18px;border-radius:6px;border:0;cursor:pointer;}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font:inherit;font-weight:500;padding:10px 18px;border-radius:0;border:0;cursor:pointer;}
 .btn:hover{background:var(--accent);color:var(--bg);}
 .btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink);}
 .btn.ghost:hover{background:var(--ink);color:var(--bg);}
@@ -37,14 +37,14 @@ h1{font-size:clamp(34px,5.2vw,56px);line-height:1.08;margin:0 0 20px;font-weight
 .lede{font-size:19px;color:var(--muted);max-width:34em;margin:0 0 28px;}
 .cta{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:28px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px;}
-.demo{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:18px;}
 .demo h2{font-size:16px;font-weight:600;margin:0 0 4px;}
 .demo .sub{font-size:14px;color:var(--muted);margin:0 0 12px;}
 .tw{overflow-x:auto;}
 table{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;}
 th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap;}
 th{color:var(--muted);font-weight:500;}
-td input{width:100%;min-width:92px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:5px 6px;}
+td input{width:100%;min-width:92px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:5px 6px;}
 tr.bad td{background:var(--flag-bg);color:var(--flag);font-weight:500;}
 tr.bad td input{border-color:var(--flag);}
 .res{font-weight:500;color:var(--ok);}
@@ -73,7 +73,7 @@ details[open] summary::after{content:"\2212";}
 .job:first-of-type{border-top:0;}
 .job span:last-child{color:var(--muted);}
 .repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
-.repo{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;}
+.repo{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:14px 16px;}
 .repo a{font-weight:600;}
 .repo p{margin:4px 0 6px;color:var(--muted);font-size:15px;}
 .repo small{color:var(--muted);}
@@ -81,7 +81,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
 
 /* ---------- Dashboard embed ---------- */
 .dsub{max-width:40em;color:var(--muted);margin:0 0 18px;}
-.dframe{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);}
+.dframe{border:1px solid var(--line);border-radius:0;overflow:hidden;background:var(--surface);}
 iframe#dash{display:block;width:100%;height:720px;border:0;}
 .dcta{margin:18px 0 0;}
 @media (max-width:820px){
@@ -95,11 +95,11 @@ iframe#dash{display:block;width:100%;height:720px;border:0;}
 
 /* ---------- Engagement letter feature ---------- */
 #letters{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 9%,var(--bg)) 0%,var(--bg) 70%);padding:64px 0;}
-.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:3px 12px;margin:0 0 14px;}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1.5px solid var(--accent);border-radius:0;padding:3px 12px;margin:0 0 14px;}
 #letters h2{font-size:clamp(30px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;}
 .llede{font-size:19px;color:var(--muted);max-width:40em;margin:0 0 30px;}
 .ba{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin:0 0 30px;}
-.ba .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;}
+.ba .card{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:20px 22px;}
 .ba .card.after{border:2px solid var(--accent);box-shadow:0 14px 30px color-mix(in srgb,var(--accent) 18%,transparent);}
 .ba h3{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;color:var(--muted);}
 .ba .after h3{color:var(--accent);}
@@ -111,7 +111,7 @@ iframe#dash{display:block;width:100%;height:720px;border:0;}
 .lfeat div{border-top:3px solid var(--accent);padding-top:12px;}
 .lfeat h3{font-size:17px;margin:0 0 4px;}
 .lfeat p{margin:0;color:var(--muted);font-size:15px;}
-.lframe{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:0 20px 50px rgba(15,26,38,.18);}
+.lframe{border:1px solid var(--line);border-radius:0;overflow:hidden;background:var(--surface);box-shadow:0 20px 50px rgba(15,26,38,.18);}
 .lbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);}
 .lbar i{width:11px;height:11px;border-radius:50%;background:var(--line);}
 .lbar span{margin-left:8px;}
@@ -129,7 +129,7 @@ iframe#letter{display:block;width:100%;height:860px;border:0;}
 
 /* ---------- Experience windows ---------- */
 .xp{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
-.xc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:190px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;}
+.xc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:190px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:0;color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;}
 .xc:hover,.xc:focus-visible{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 16px 28px rgba(15,26,38,.16);}
 .xr{font-size:19px;font-weight:600;line-height:1.3;}
 .xo{color:var(--accent);font-weight:500;}
@@ -143,11 +143,13 @@ iframe#letter{display:block;width:100%;height:860px;border:0;}
 <meta name="description" content="Joaquin Ruby builds AI and Python tools that automate investment and wealth management operations. Boise, Idaho.">
 <link rel="canonical" href="https://joaquinruby.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Joaquin Ruby — Operations and AI automation">
+<meta property="og:title" content="Joaquin Ruby | Operations and AI automation">
 <meta property="og:description" content="Joaquin Ruby builds AI and Python tools that automate investment and wealth management operations. Boise, Idaho.">
 <meta property="og:url" content="https://joaquinruby.com/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Joaquin Ruby","url":"https://joaquinruby.com/","jobTitle":"Investment Operations Assistant","address":{"@type":"PostalAddress","addressLocality":"Boise","addressRegion":"ID","addressCountry":"US"},"alumniOf":"College of Idaho","sameAs":["https://github.com/rubyjoaquin"]}</script>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style>.theme-t{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;background:none;border:1.5px solid var(--line);border-radius:0;color:var(--ink);font:inherit;font-size:17px;line-height:1;cursor:pointer;}.theme-t:hover{border-color:var(--accent);color:var(--accent);}</style>
 </head>
 <body>
 <div class="wrap">
@@ -159,14 +161,15 @@ iframe#letter{display:block;width:100%;height:860px;border:0;}
       <a class="l" href="/blog.html">Blog</a>
       <a class="btn" href="sop-generator.html">SOP Generator</a>
       <a class="btn" href="https://github.com/rubyjoaquin" target="_blank" rel="noopener">GitHub</a>
+      <button type="button" class="theme-t" id="themeBtn" aria-label="Switch to dark mode" title="Dark mode">☾</button>
     </nav>
   </header>
 
   <main>
     <div class="hero">
       <div>
-        <h1>I turn operations busywork into tools that run themselves.</h1>
-        <p class="lede">I’ve worked the front line of banking and wealth operations, so I know where the process breaks. Now I use AI, Python, and SQL to fix it.</p>
+        <h1>I build tools that take the busywork out of operations.</h1>
+        <p class="lede">I’ve spent two years in banking and wealth operations. I use AI, Python and SQL to automate the steps that slow teams down.</p>
         <div class="cta">
           <a class="btn gh" href="https://github.com/rubyjoaquin" target="_blank" rel="noopener">See my code on GitHub</a>
           <a class="btn ghost" href="ancorato.html#dashboard">See my dashboard →</a>
@@ -187,7 +190,7 @@ iframe#letter{display:block;width:100%;height:860px;border:0;}
           </table>
         </div>
         <p id="sum" aria-live="polite"></p>
-        <p class="note">Made-up numbers. Real client data never appears on this site.</p>
+        <p class="note">Sample numbers. No client data is used on this site.</p>
       </div>
     </div>
   </main>
@@ -206,7 +209,7 @@ iframe#letter{display:block;width:100%;height:860px;border:0;}
 <section class="about" id="about"><div class="wrap">
   <h2>About</h2>
   <p>I started as a personal banker at Wells Fargo and BMO, moved into wealth management operations at Idaho Trust, and now work in investment operations at Ancorato Capital and Blue Sky Tax Advisors.</p>
-  <p>At Ancorato I use AI to turn daily operating steps into documented procedures and build small tools for reporting and automation. I’m planning a Master of Science in Artificial Intelligence to go deeper.</p>
+  <p>At Ancorato I use AI to turn daily operating steps into documented procedures and build small tools for reporting and automation. I’m planning a Master of Science in Artificial Intelligence.</p>
 </div></section>
 
 <section id="repos"><div class="wrap">
@@ -257,5 +260,14 @@ check();
 
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c02a1d4a371b461da393f3c80dcada30"}'></script><!-- End Cloudflare Web Analytics -->
+<script>(function(){
+var r=document.documentElement,b=document.getElementById("themeBtn");
+function cur(){return r.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}
+function frames(t){Array.prototype.forEach.call(document.querySelectorAll("iframe"),function(f){try{f.contentDocument.documentElement.setAttribute("data-theme",t);}catch(e){}});}
+function paint(){var t=cur();b.textContent=t==="dark"?"☀":"☾";b.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode");b.title=t==="dark"?"Light mode":"Dark mode";}
+b.addEventListener("click",function(){var t=cur()==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("theme",t);}catch(e){}paint();frames(t);});
+Array.prototype.forEach.call(document.querySelectorAll("iframe"),function(f){f.addEventListener("load",function(){if(r.getAttribute("data-theme"))frames(cur());});});
+if(r.getAttribute("data-theme"))frames(cur());
+paint();})();</script>
 </body>
 </html>
