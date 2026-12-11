@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /write.html
+Sitemap: https://joaquinruby.com/sitemap.xml
