@@ -36,7 +36,7 @@ Then open http://localhost:8000.
 
 - **Job or school:** `experience.html`, then the degree line and experience grid in `index.html`, then the `application/ld+json` line in `index.html` (search engines read it).
 - **Email:** search all files for `mailto:`.
-- **LinkedIn icon:** in `index.html`, replace `LINKEDIN_URL` and remove the comment markers around that link.
+- **LinkedIn:** search `index.html` for `linkedin.com` (the icon link and the `application/ld+json` line).
 - **Blog post:** open `write.html`, fill it in, paste the result at the top of the list in `posts.js`.
 
 ## Secrets
