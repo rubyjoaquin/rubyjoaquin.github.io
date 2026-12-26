@@ -14,7 +14,7 @@ Then open http://localhost:8000.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home: headline, "Contact me" buttons, current study and work |
+| `index.html` | Home: headline, "Contact me" buttons, degree and experience squares |
 | `experience.html` | About, work history, education, skills, code links |
 | `ancorato.html` | Ancorato Capital projects and demos |
 | `blue-sky.html` | Blue Sky Tax Advisory project |
@@ -34,7 +34,7 @@ Then open http://localhost:8000.
 
 ## Common edits
 
-- **Job or school:** `experience.html`, then the short list at the bottom of `index.html`, then the `application/ld+json` line in `index.html` (search engines read it).
+- **Job or school:** `experience.html`, then the degree line and squares in `index.html`, then the `application/ld+json` line in `index.html` (search engines read it).
 - **Email:** search all files for `mailto:`.
 - **Blog post:** open `write.html`, fill it in, paste the result at the top of the list in `posts.js`.
 
