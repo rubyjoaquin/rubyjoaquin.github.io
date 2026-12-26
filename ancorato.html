@@ -161,24 +161,24 @@ iframe#letter{display:block;width:100%;height:860px;border:0;}
 @media (max-width:720px){.case{grid-template-columns:1fr;}}
 </style>
 <script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<style>.theme-t{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;background:none;border:1.5px solid var(--line);border-radius:0;color:var(--ink);font:inherit;font-size:17px;line-height:1;cursor:pointer;}.theme-t:hover{border-color:var(--accent);color:var(--accent);}</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div class="wrap">
   <header>
-    <a class="name" href="/" style="color:inherit;text-decoration:none">Joaquin Ruby</a>
-    <nav>
-      <a class="l" href="/#experience">Experience</a>
-      <a class="l" href="ancorato.html">Ancorato</a>
+    <a class="name" href="/">Joaquin Ruby</a>
+    <nav aria-label="Main">
+      <a class="l" href="experience.html">Experience</a>
+      <a class="l" href="ancorato.html" aria-current="page">Ancorato</a>
       <a class="l" href="blue-sky.html">Blue Sky</a>
-      <a class="l" href="/blog.html">Blog</a>
-      <a class="btn" href="https://github.com/rubyjoaquin" target="_blank" rel="noopener">GitHub</a>
+      <a class="l" href="sop-generator.html">SOP Generator</a>
+      <a class="l" href="blog.html">Blog</a>
       <button type="button" class="theme-t" id="themeBtn" aria-label="Switch to dark mode" title="Dark mode">☾</button>
     </nav>
   </header>
 </div>
 <section class="jh"><div class="wrap">
-  <a class="back" href="/#experience">← All experience</a>
+  <a class="back" href="experience.html">← All experience</a>
   <p class="eyebrow">Projects from this role</p>
   <h1>Investment Operations Assistant</h1>
   <p class="meta2">Ancorato Capital (Legacy Wealth Management) · Oct 2026 – present · part-time</p>
@@ -194,6 +194,21 @@ iframe#letter{display:block;width:100%;height:860px;border:0;}
     <div><h4>Result</h4><p>Daily tasks are written down, so anyone on the team can pick them up.</p></div>
   </div>
   <p class="meta2">Python, SQL, AI tools. The versions I use at work are private. The demos below use sample data.</p>
+</div></section>
+
+<section id="check"><div class="wrap">
+  <h2>Try it: do two platforms agree?</h2>
+  <div class="demo">
+    <p class="sub">Edit any value. The check updates as you type.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Field</th><th>Platform A</th><th>Platform B</th><th>Result</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="sum" aria-live="polite"></p>
+    <p class="note">Sample numbers. No client data is used on this site.</p>
+  </div>
 </div></section>
 
 <section id="dashboard"><div class="wrap">
@@ -861,14 +876,32 @@ PROJECTS.filter(function(p){return p.state==="plan";}).forEach(function(p){
   <a href="/">Back to home</a>. Want to talk? <a href="mailto:rubyjoaquin@gmail.com">Email me</a> or <a href="https://github.com/rubyjoaquin" target="_blank" rel="noopener">browse my GitHub</a>.
 </div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c02a1d4a371b461da393f3c80dcada30"}'></script><!-- End Cloudflare Web Analytics -->
-<script>(function(){
-var r=document.documentElement,b=document.getElementById("themeBtn");
-function cur(){return r.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}
-function frames(t){Array.prototype.forEach.call(document.querySelectorAll("iframe"),function(f){try{f.contentDocument.documentElement.setAttribute("data-theme",t);}catch(e){}});}
-function paint(){var t=cur();b.textContent=t==="dark"?"☀":"☾";b.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode");b.title=t==="dark"?"Light mode":"Dark mode";}
-b.addEventListener("click",function(){var t=cur()==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("theme",t);}catch(e){}paint();frames(t);});
-Array.prototype.forEach.call(document.querySelectorAll("iframe"),function(f){f.addEventListener("load",function(){if(r.getAttribute("data-theme"))frames(cur());});});
-if(r.getAttribute("data-theme"))frames(cur());
-paint();})();</script>
+<script>
+(function(){
+var DEMO = [["Coupon","7.25%","7.25%"],["Barrier","70%","65%"],["Maturity","2028-03-15","2028-03-15"]];
+function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; }
+
+var tb = document.getElementById("rows"), sum = document.getElementById("sum"), rowEls = [];
+function check(){
+  var bad = 0;
+  rowEls.forEach(function(r){
+    var same = r.a.value.trim().toLowerCase() === r.b.value.trim().toLowerCase();
+    r.tr.className = same ? "" : "bad"; r.res.textContent = same ? "match" : "flagged"; if(!same) bad++;
+  });
+  sum.textContent = bad === 0 ? "All fields match." : bad + (bad === 1 ? " mismatch flagged for review." : " mismatches flagged for review.");
+}
+DEMO.forEach(function(d){
+  var tr = el("tr"), a = el("input"), b = el("input"), res = el("span","res");
+  a.value = d[1]; b.value = d[2]; a.setAttribute("aria-label", d[0] + ", platform A"); b.setAttribute("aria-label", d[0] + ", platform B");
+  a.addEventListener("input", check); b.addEventListener("input", check);
+  var c1 = el("td","",d[0]), c2 = el("td"), c3 = el("td"), c4 = el("td");
+  c2.appendChild(a); c3.appendChild(b); c4.appendChild(res);
+  [c1,c2,c3,c4].forEach(function(c){ tr.appendChild(c); }); tb.appendChild(tr);
+  rowEls.push({tr:tr, a:a, b:b, res:res});
+});
+check();
+})();
+</script>
+<script src="site.js"></script>
 </body>
 </html>
